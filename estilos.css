@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light;
+  --fundo: #f7f7f7;
+  --texto: #242424;
+  --verde-musgo: #2e4027;
+  --borda: #d8d8d8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+
+a { color: inherit; text-underline-offset: .24em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0; }
+
+.limite { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.topo { background: #fff; border-bottom: 1px solid var(--borda); }
+.barra, .rodape, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.barra, .rodape { justify-content: space-between; padding-block: 1rem; }
+.marca { color: var(--verde-musgo); font: bold 1.4rem Georgia, serif; }
+nav a, .marca { text-decoration: none; }
+nav a { display: inline-block; padding-block: .35rem; }
+nav a:hover, .marca:hover { color: var(--verde-musgo); text-decoration: underline; }
+
+.atalho {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: .5rem 1rem;
+  background: white;
+  transform: translateY(-200%);
+}
+.atalho:focus { transform: none; }
+
+.apresentacao {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.local {
+  color: var(--verde-musgo);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 { margin: 0; color: var(--verde-musgo); font-family: Georgia, serif; font-weight: 500; line-height: 1.06; }
+h1 { font-size: clamp(2.65rem, 5.7vw, 5rem); margin-block: .6rem 1rem; text-wrap: balance; }
+h2 { font-size: clamp(2.15rem, 4vw, 3.4rem); margin-bottom: .8rem; }
+h3 { font-size: 1.7rem; margin-bottom: .6rem; }
+.introducao { max-width: 42ch; font-size: 1.125rem; }
+
+.botao {
+  display: inline-block;
+  margin-top: 1.5rem;
+  border: 1px solid var(--verde-musgo);
+  border-radius: .25rem;
+  background: var(--verde-musgo);
+  color: white;
+  padding: .65rem 1.15rem;
+  text-decoration: none;
+}
+.botao:hover { background: #fff; color: var(--verde-musgo); }
+.botao:focus-visible { outline-color: var(--verde-musgo); }
+
+.emblema { overflow: hidden; }
+.emblema img { width: 100%; }
+.acoes, .calendario, .ajudar { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.acoes { background: var(--verde-musgo); color: #fff; }
+.acoes h2 { color: inherit; }
+.registros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+.registros article { overflow: hidden; background: #fff; color: var(--texto); border: 1px solid var(--borda); border-radius: .35rem; }
+.registros img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.foto-alimentos { object-position: center 62%; }
+.fotos-leite {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  aspect-ratio: 16 / 9;
+}
+.fotos-leite a { min-height: 0; }
+.fotos-leite a:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+.fotos-leite img { height: 100%; aspect-ratio: auto; object-position: center 58%; }
+.fotos-leite a:last-child img { object-position: 66% center; }
+.registro-texto { padding: clamp(1rem, 3vw, 1.6rem); }
+.calendario { border-bottom: 1px solid var(--borda); }
+.calendario a { color: var(--verde-musgo); font-weight: 650; }
+.agenda { list-style: none; padding: 0; margin: 1.75rem 0 1.25rem; }
+.agenda li {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: .35rem 1rem;
+  border-top: 1px solid var(--borda);
+  padding-block: 1rem;
+}
+.agenda li:last-child { border-bottom: 1px solid var(--borda); }
+.agenda time { color: var(--verde-musgo); font-weight: 650; }
+.agenda h3 { margin: 0; }
+.agenda p { grid-column: 2; }
+.ajudar p { max-width: 58ch; }
+.ajudar p + p { margin-top: .75rem; }
+.formulario {
+  display: grid;
+  gap: .75rem;
+  max-width: 35rem;
+  margin-top: 1.5rem;
+}
+.formulario label { font-weight: 650; }
+.formulario input, .formulario textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #767676;
+  border-radius: .25rem;
+  padding: .6rem;
+}
+.formulario textarea { resize: vertical; }
+.formulario .botao { justify-self: start; font: inherit; cursor: pointer; margin-top: 0; }
+.retorno { margin-top: 1.5rem; }
+footer { background: var(--verde-musgo); color: #fff; font-size: .9rem; }
+
+@media (max-width: 58rem) {
+  .registros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 42rem) {
+  .apresentacao, .registros { grid-template-columns: 1fr; }
+  .emblema { max-width: 22rem; }
+  .agenda li { grid-template-columns: 1fr; }
+  .agenda p { grid-column: auto; }
+}
