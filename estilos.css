@@ -141,18 +141,17 @@ footer { background: var(--verde-musgo); color: #fff; font-size: .9rem; }
   nav { gap: 0 .85rem; margin-top: .35rem; font-size: .875rem; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .apresentacao {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: .5rem;
     padding-block: 1.5rem 2.25rem;
     text-align: center;
   }
   .emblema {
-    grid-row: 1;
-    justify-self: center;
+    order: -1;
     width: min(100%, 13rem);
-    aspect-ratio: 3 / 2;
   }
-  .emblema img { height: 100%; object-fit: cover; }
+  .emblema img { height: clamp(7rem, 34vw, 8.65rem); object-fit: cover; }
   h1 { font-size: clamp(2rem, 8vw, 3rem); }
   h2 { font-size: clamp(1.85rem, 7vw, 2.5rem); }
   .introducao { font-size: 1rem; }
