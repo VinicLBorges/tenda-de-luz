@@ -74,7 +74,7 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 .botao:hover { background: #fff; color: var(--verde-musgo); }
 .botao:focus-visible { outline-color: var(--verde-musgo); }
 
-.emblema { overflow: hidden; }
+.emblema { overflow: hidden; mix-blend-mode: darken; }
 .emblema img { width: 100%; }
 .acoes, .calendario, .ajudar { padding-block: clamp(2.75rem, 6vw, 5rem); }
 .acoes { background: var(--verde-musgo); color: #fff; }
