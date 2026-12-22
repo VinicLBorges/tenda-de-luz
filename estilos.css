@@ -3,7 +3,9 @@
   --fundo: #f7f7f7;
   --texto: #242424;
   --verde-musgo: #2e4027;
-  --borda: #d8d8d8;
+  --verde-claro: #e9eee5;
+  --verde-suave: #f0f3ee;
+  --borda: #d6ded3;
 }
 
 * { box-sizing: border-box; }
@@ -77,8 +79,9 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 .emblema { overflow: hidden; mix-blend-mode: darken; }
 .emblema img { width: 100%; }
 .acoes, .calendario, .secao-institucional, .ajudar { padding-block: clamp(2.75rem, 6vw, 5rem); }
-.acoes { background: var(--verde-musgo); color: #fff; }
-.acoes h2 { color: inherit; }
+.acoes, #eventos { background: var(--verde-claro); }
+.calendario, .ajudar { background: var(--verde-suave); }
+.acoes { border-block: 1px solid var(--borda); }
 .registros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
 .registros article { overflow: hidden; background: #fff; color: var(--texto); border: 1px solid var(--borda); border-radius: .35rem; }
 .registros img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -129,6 +132,7 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
   padding: .75rem 1rem;
 }
 .ajudar p { max-width: 58ch; }
+.ajudar { border-top: 1px solid var(--borda); }
 .ajudar p + p { margin-top: .75rem; }
 .formulario {
   display: grid;
