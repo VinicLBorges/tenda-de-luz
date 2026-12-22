@@ -76,7 +76,7 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 
 .emblema { overflow: hidden; mix-blend-mode: darken; }
 .emblema img { width: 100%; }
-.acoes, .calendario, .ajudar { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.acoes, .calendario, .secao-institucional, .ajudar { padding-block: clamp(2.75rem, 6vw, 5rem); }
 .acoes { background: var(--verde-musgo); color: #fff; }
 .acoes h2 { color: inherit; }
 .registros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
@@ -108,6 +108,26 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 .agenda time { color: var(--verde-musgo); font-weight: 650; }
 .agenda h3 { margin: 0; }
 .agenda p { grid-column: 2; }
+.secao-institucional { border-bottom: 1px solid var(--borda); }
+.secao-institucional p { max-width: 62ch; }
+.secao-institucional p + p { margin-top: .75rem; }
+.link-secao { display: inline-block; margin-top: 1rem; color: var(--verde-musgo); font-weight: 650; }
+.lista-eventos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+}
+.lista-eventos li {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: .35rem;
+  color: var(--verde-musgo);
+  font-weight: 650;
+  padding: .75rem 1rem;
+}
 .ajudar p { max-width: 58ch; }
 .ajudar p + p { margin-top: .75rem; }
 .formulario {
@@ -157,7 +177,7 @@ footer { background: var(--verde-musgo); color: #fff; font-size: .9rem; }
   .introducao { font-size: 1rem; }
   .apresentacao .introducao { margin-inline: auto; }
   .apresentacao .botao, .ajudar .botao { min-height: 44px; }
-  .acoes, .calendario, .ajudar { padding-block: 2.25rem; }
+  .acoes, .calendario, .secao-institucional, .ajudar { padding-block: 2.25rem; }
   .registros { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
   .agenda li { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .agenda time { font-size: .875rem; }
