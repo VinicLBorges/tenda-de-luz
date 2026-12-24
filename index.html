@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conheça a Tenda de Luz Cacique Pena Branca e suas ações sociais em Campinas.">
   <title>Tenda de Luz Cacique Pena Branca</title>
-  <link rel="stylesheet" href="estilos.css?v=13">
+  <link rel="stylesheet" href="estilos.css?v=14">
 </head>
 <body>
   <a class="atalho" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="limite barra">
       <a class="marca" href="#sobre">Tenda de Luz Cacique Pena Branca</a>
-      <nav aria-label="Principal">
+      <button class="menu-movel" type="button" aria-controls="menu-principal" aria-expanded="false" hidden>Menu</button>
+      <nav id="menu-principal" aria-label="Principal">
         <a href="#sobre">Sobre</a>
         <a href="#acoes">Ações sociais</a>
         <a href="#atendimentos">Atendimentos</a>
@@ -203,5 +204,27 @@
       <a href="#sobre">Voltar ao início</a>
     </div>
   </footer>
+  <script>
+    const botaoMenu = document.querySelector('.menu-movel');
+    const menuPrincipal = document.getElementById('menu-principal');
+
+    function definirMenuAberto(aberto) {
+      botaoMenu.setAttribute('aria-expanded', String(aberto));
+    }
+
+    botaoMenu.addEventListener('click', () => {
+      definirMenuAberto(botaoMenu.getAttribute('aria-expanded') === 'false');
+    });
+    menuPrincipal.addEventListener('click', (evento) => {
+      if (evento.target.closest('a')) definirMenuAberto(false);
+    });
+    botaoMenu.parentElement.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && botaoMenu.getAttribute('aria-expanded') === 'true') {
+        definirMenuAberto(false);
+        botaoMenu.focus();
+      }
+    });
+    botaoMenu.hidden = false;
+  </script>
 </body>
 </html>

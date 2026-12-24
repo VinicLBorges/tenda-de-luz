@@ -27,6 +27,7 @@ p { margin: 0; }
 .barra, .rodape, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
 .barra, .rodape { justify-content: space-between; padding-block: 1rem; }
 .marca { color: var(--verde-musgo); font: bold 1.4rem Georgia, serif; }
+.menu-movel { display: none; }
 nav a, .marca { text-decoration: none; }
 nav a { display: inline-block; padding-block: .35rem; }
 nav a:hover, .marca:hover { color: var(--verde-musgo); text-decoration: underline; }
@@ -187,9 +188,32 @@ footer { background: var(--verde-musgo); color: #fff; font-size: .9rem; }
 
 @media (max-width: 42rem) {
   .limite { width: calc(100% - 2rem); }
-  .barra { display: block; padding-block: .8rem .25rem; }
+  .barra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 .75rem;
+    padding-block: .55rem;
+  }
+  .barra .marca { font-size: clamp(1rem, 4.3vw, 1.2rem); }
+  .menu-movel:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: .85rem;
+    border: 1px solid var(--verde-musgo);
+    border-radius: .35rem;
+    background: #fff;
+    color: var(--verde-musgo);
+    font: 650 .875rem system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .menu-movel[aria-expanded="true"] { background: var(--verde-musgo); color: #fff; }
+  .menu-movel:focus-visible { outline-color: var(--verde-musgo); }
+  .menu-movel:not([hidden])[aria-expanded="false"] + nav { display: none; }
   .barra nav {
     display: grid;
+    grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 .75rem;
     margin-top: .55rem;
@@ -201,7 +225,7 @@ footer { background: var(--verde-musgo); color: #fff; font-size: .9rem; }
     display: flex;
     flex-direction: column;
     gap: .65rem;
-    padding-block: 1.5rem 2.25rem;
+    padding-block: 1.15rem 2.25rem;
     text-align: center;
   }
   .emblema {
