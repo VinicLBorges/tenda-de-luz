@@ -128,10 +128,12 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 .lista-eventos li {
   background: #fff;
   border: 1px solid var(--borda);
-  border-radius: .35rem;
-  padding: 1.15rem;
+  border-radius: .55rem;
+  overflow: hidden;
 }
 .lista-eventos h3 { font-size: 1.4rem; }
+.evento-foto { aspect-ratio: 4 / 3; overflow: hidden; }
+.evento-foto img { width: 100%; height: 100%; object-fit: cover; }
 .ajudar p { max-width: 58ch; }
 .endereco { margin-bottom: .75rem; font-style: normal; font-weight: 650; }
 .links-visita { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
@@ -145,10 +147,16 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 @media (prefers-reduced-motion: no-preference) {
   .botao { transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
   .registros article { transition: box-shadow .18s ease; }
+  .lista-eventos li { transition: box-shadow .18s ease; }
+  .evento-foto img { transition: transform .24s ease; }
 }
 @media (hover: hover) {
   .botao:hover { box-shadow: 0 3px 10px #2e402726; }
   .registros article:hover { box-shadow: 0 5px 16px #2e402721; }
+  .lista-eventos li:hover { box-shadow: 0 5px 16px #2e402721; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lista-eventos li:hover .evento-foto img { transform: scale(1.035); }
 }
 .ajudar { border-top: 1px solid var(--borda); }
 .ajudar p + p { margin-top: .75rem; }
