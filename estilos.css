@@ -119,7 +119,7 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
 .link-secao { display: inline-block; margin-top: 1rem; color: var(--verde-musgo); font-weight: 650; }
 .lista-eventos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: .65rem;
   list-style: none;
   padding: 0;
@@ -129,15 +129,17 @@ h3 { font-size: 1.7rem; margin-bottom: .6rem; }
   background: #fff;
   border: 1px solid var(--borda);
   border-radius: .35rem;
-  color: var(--verde-musgo);
-  font-weight: 650;
-  padding: .75rem 1rem;
+  padding: 1.15rem;
 }
+.lista-eventos h3 { font-size: 1.4rem; }
 .ajudar p { max-width: 58ch; }
 .endereco { margin-bottom: .75rem; font-style: normal; font-weight: 650; }
 .links-visita { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
 .links-visita .botao { margin-top: 0; }
-.visita-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+.visita-layout, .atendimento-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem; }
+.atendimento-ilustracao { margin: 0; }
+.atendimento-ilustracao img { width: 100%; border-radius: .55rem; }
+.atendimento-ilustracao figcaption { margin-top: .45rem; color: var(--verde-musgo); font-size: .875rem; }
 .visita-mapa iframe { display: block; width: 100%; height: clamp(15rem, 30vw, 22rem); border: 1px solid var(--borda); border-radius: .55rem; }
 .visita-mapa a { display: inline-block; margin-top: .65rem; color: var(--verde-musgo); font-weight: 650; }
 @media (prefers-reduced-motion: no-preference) {
@@ -205,7 +207,7 @@ footer { background: var(--verde-musgo); color: #fff; font-size: .9rem; }
   .introducao { font-size: 1rem; }
   .apresentacao .introducao { margin-inline: auto; }
   .historia { margin-inline: auto; }
-  .visita-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .visita-layout, .atendimento-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .apresentacao .botao, .ajudar .botao { min-height: 44px; }
   .links-visita { display: grid; grid-template-columns: minmax(0, 1fr); text-align: center; }
   .acoes, .calendario, .secao-institucional, .ajudar { padding-block: 2.25rem; }
